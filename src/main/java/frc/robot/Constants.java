@@ -16,4 +16,20 @@ public final class Constants {
   public static class OperatorConstants {
     public static final int kDriverControllerPort = 0;
   }
+  public static final class CanIDs {
+    public static final int kLeftLeaderId = 1;
+    public static final int kLeftFollowerId = 2;
+    public static final int kRightLeaderId = 3;
+    public static final int kRightFollowerId = 4;
+  }
+  public static final class Inversions {
+    public static final boolean kLeftInverted = false;
+    public static final boolean kRightInverted = false;
+  }
+  public static final class MathTuning {
+    public static final double kDeadBand = 0.05;
+    public static final double kSlewRateLimit = 2.5;
+    
+  }
 }
+
