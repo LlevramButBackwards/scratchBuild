@@ -17,12 +17,7 @@ public class RobotContainer {
 
   private void configureBindings() {
     // 1. Set m_drive default command (teleop arcade drive)
-    m_drive.setDefaultCommand(
-        (Commands.run(
-            () ->
-                m_drive.arcadeDrive(-m_driverController.getLeftY(), -m_driverController.getLeftX()),
-            m_drive)));
-    // 2. Bind controller button to test command
+    m_drive.setDefaultCommand(Commands.run(()-> m_drive.arcadeDrive(-m_driverController.getLeftY(), -m_driverController.getLeftX()),m_drive));
     m_driverController.a().onTrue(testCommand());
   }
 
@@ -30,11 +25,9 @@ public class RobotContainer {
     // 3. Return test command for autonomous state
     return testCommand();
   }
-
   public Command testCommand() {
+    return Commands.run(()-> m_drive.arcadeDrive(.3,0),m_drive).withTimeout(3).andThen(m_drive::stop);
 
-    return Commands.run(() -> m_drive.arcadeDrive(.3, 0.0), m_drive)
-        .withTimeout(2.0)
-        .andThen(m_drive::stop);
   }
+ 
 }
