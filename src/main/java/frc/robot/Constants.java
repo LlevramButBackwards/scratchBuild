@@ -33,6 +33,7 @@ public final class Constants {
     public static final double kDeadBand = 0.05;
     public static final double kSlewRateLimit = 2.5;
   }
+
   public static final class ShooterConstant {
     public static final int kShooterMotorId = 5;
     public static final boolean kShooterInverted = false;
@@ -40,11 +41,12 @@ public final class Constants {
     public static final double kIdleSpeed = 0.15;
     public static final double kSpinUpSeconds = 0.75;
   }
-  public static final class IndexerConstants{
-    public static final int kIndexerMotorId = 6;
-    public static final boolean kIndexerInverted = false;
+
+  public static final class IntakeConstants {
+    public static final int kIntakeMotorId = 6;
+    public static final boolean kIntakeInverted = false;
     public static final double kFeedSpeed = .6;
+    public static final double kIdleSpeed = 0.15;
     public static final double kReverseSpeed = -.4;
-    
   }
 }

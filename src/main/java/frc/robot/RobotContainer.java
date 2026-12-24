@@ -17,17 +17,22 @@ public class RobotContainer {
 
   private void configureBindings() {
     // 1. Set m_drive default command (teleop arcade drive)
-    m_drive.setDefaultCommand(Commands.run(()-> m_drive.arcadeDrive(-m_driverController.getLeftY(), -m_driverController.getLeftX()),m_drive));
-    m_driverController.a().onTrue(testCommand());
+    m_drive.setDefaultCommand(
+        Commands.run(
+            () ->
+                m_drive.arcadeDrive(-m_driverController.getLeftX(), -m_driverController.getLeftY()),
+            m_drive));
+    m_driverController.a().whileTrue(testCommand());
   }
 
   public Command getAutonomousCommand() {
     // 3. Return test command for autonomous state
     return testCommand();
   }
-  public Command testCommand() {
-    return Commands.run(()-> m_drive.arcadeDrive(.3,0),m_drive).withTimeout(3).andThen(m_drive::stop);
 
+  public Command testCommand() {
+    return Commands.run(() -> m_drive.arcadeDrive(.3, 0), m_drive)
+        .withTimeout(3)
+        .andThen(m_drive::stop);
   }
- 
 }
