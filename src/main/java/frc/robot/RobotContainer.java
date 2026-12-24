@@ -3,11 +3,17 @@ package frc.robot;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
+import frc.robot.Constants.IntakeConstants;
 import frc.robot.Constants.OperatorConstants;
+import frc.robot.Constants.ShooterConstant;
 import frc.robot.subsystems.DriveSubsystem;
+import frc.robot.subsystems.IntakeSubSystem;
+import frc.robot.subsystems.ShooterSubSystem;
 
 public class RobotContainer {
   private final DriveSubsystem m_drive = new DriveSubsystem();
+  private final IntakeSubSystem m_intake = new IntakeSubSystem(); 
+  private final ShooterSubSystem m_shooter = new ShooterSubSystem(); 
   private final CommandXboxController m_driverController =
       new CommandXboxController(OperatorConstants.kDriverControllerPort);
 
@@ -23,6 +29,21 @@ public class RobotContainer {
                 m_drive.arcadeDrive(-m_driverController.getLeftX(), -m_driverController.getLeftY()),
             m_drive));
     m_driverController.a().whileTrue(testCommand());
+
+    m_driverController.rightTrigger().whileTrue(Commands.runEnd(
+       () -> m_intake.runIntakeSpeed(IntakeConstants.kFeedSpeed),
+       ()-> m_intake.stop(),
+        m_intake ));
+
+        m_driverController.leftTrigger().whileTrue(Commands.runEnd(
+       () -> m_intake.runIntakeReverseSpeed(IntakeConstants.kReverseSpeed),
+       ()-> m_intake.stop(),
+        m_intake));
+
+        m_driverController.rightBumper().whileTrue(Commands.runEnd(
+          () -> m_shooter.runShooter(ShooterConstant.kLaunchSpeed),
+          () -> m_shooter.stop(),
+           m_shooter));
   }
 
   public Command getAutonomousCommand() {

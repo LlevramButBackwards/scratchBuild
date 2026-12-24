@@ -46,7 +46,6 @@ public final class Constants {
     public static final int kIntakeMotorId = 6;
     public static final boolean kIntakeInverted = false;
     public static final double kFeedSpeed = .6;
-    public static final double kIdleSpeed = 0.15;
     public static final double kReverseSpeed = -.4;
   }
 }

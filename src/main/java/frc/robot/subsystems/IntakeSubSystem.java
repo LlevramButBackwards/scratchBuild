@@ -19,8 +19,11 @@ public class IntakeSubSystem extends SubsystemBase {
         com.revrobotics.PersistMode.kPersistParameters);
   }
 
-  public void runInstakeSpeed(double speed) {
+  public void runIntakeSpeed(double speed) {
     m_motor.set(speed);
+  }
+   public void runIntakeReverseSpeed(double speed) {
+    m_motor.set(-speed);
   }
 
   public void stop() {

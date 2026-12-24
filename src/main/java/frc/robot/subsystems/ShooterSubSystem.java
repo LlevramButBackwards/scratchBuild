@@ -19,7 +19,7 @@ public class ShooterSubSystem extends SubsystemBase {
         com.revrobotics.PersistMode.kPersistParameters);
   }
 
-  public void runAtSpeed(double speed) {
+  public void runShooter(double speed) {
     m_motor.set(speed);
   }
 
