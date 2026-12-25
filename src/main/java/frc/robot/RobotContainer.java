@@ -56,7 +56,7 @@ public class RobotContainer {
                 .withTimeout(ShooterConstant.kSpinUpSeconds));
   }
 
-   public Command getAutonomousCommand() {
+  public Command getAutonomousCommand() {
     return Commands.sequence(
         Commands.run(() -> m_shooter.runShooter(ShooterConstant.kLaunchSpeed), m_shooter)
             .withTimeout(ShooterConstant.kSpinUpSeconds),
@@ -72,7 +72,6 @@ public class RobotContainer {
             m_shooter,
             m_intake));
   }
-
 
   public Command testCommand() {
     return Commands.run(() -> m_drive.arcadeDrive(.3, 0), m_drive)
