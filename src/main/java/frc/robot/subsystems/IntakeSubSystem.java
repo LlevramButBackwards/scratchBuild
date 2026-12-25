@@ -22,7 +22,8 @@ public class IntakeSubSystem extends SubsystemBase {
   public void runIntakeSpeed(double speed) {
     m_motor.set(speed);
   }
-   public void runIntakeReverseSpeed(double speed) {
+
+  public void runIntakeReverseSpeed(double speed) {
     m_motor.set(-speed);
   }
 
